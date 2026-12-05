@@ -1,0 +1,5 @@
+__pycache__/
+tests/
+input.dat
+.venv/
+.env
