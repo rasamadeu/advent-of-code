@@ -1,0 +1,7 @@
+[tool.basedpyright]
+reportUnknownArgumentType = false
+reportMissingParameterType = false
+reportUnknownParameterType = false
+reportUnknownVariableType = false
+reportUnknownMemberType = false
+reportUnannotatedClassAttribute = false
