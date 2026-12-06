@@ -1,4 +1,5 @@
 from collections import defaultdict
+from typing import override
 
 graph = defaultdict(set)
 with open("input.dat", "r") as f:
@@ -46,3 +47,67 @@ for i in range(size - 1):
     row = next_row
 
 print(grid[(size - 1) // 2][(size - 1) // 2])
+
+
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, p):
+        return Point(self.x + p.x, self.y + p.y)
+
+    def __sub__(self, p):
+        return Point(self.x - p.x, self.y - p.y)
+
+    @override
+    def __eq__(self, value: object, /) -> bool:
+        return self.x == value.x and self.y == value.y
+
+    def rotate(self):
+        return Point(self.y, -self.x)
+
+    def reflect(self):
+        return Point(self.x, -self.y)
+
+    @override
+    def __repr__(self) -> str:
+        return f"({self.x},{self.y})"
+
+
+ids = [1, 2, 3, 2026]
+grid_coords = {}
+for i, row in enumerate(grid):
+    for j, n in enumerate(row):
+        if n in ids:
+            grid_coords[n] = Point(i, j)
+
+# The grid only has 1 correct orientation. We need to check which one is valid
+actual_coords = {
+    1: Point(47, 30),
+    2: Point(29, 59),
+    3: Point(56, 35),
+}
+
+
+def check_grid(coords):
+    delta = actual_coords[1] - coords[1]
+    coords = {k: v + delta for k, v in grid_coords.items()}
+    for k in actual_coords:
+        if coords[k] != actual_coords[k]:
+            return
+    print(coords[2026])
+
+
+# Check rotations
+for i in range(4):
+    cur_coords = {k: v.rotate() for k, v in grid_coords.items()}
+    grid_coords = cur_coords
+    check_grid(cur_coords)
+
+# Check reflections
+cur_coords = {k: v.reflect() for k, v in grid_coords.items()}
+for i in range(4):
+    cur_coords = {k: v.rotate() for k, v in cur_coords.items()}
+    grid_coords = cur_coords
+    check_grid(cur_coords)
