@@ -4,7 +4,7 @@ def get_point_from_field(field):
 
 graph = {}
 nodes = {}
-with open("test.dat", "r") as f:
+with open("input.dat", "r") as f:
     n = 0
     i = 0
 
@@ -80,7 +80,7 @@ def swap_cols(A, nodes_vec, i, j):
 
 
 print("BEFORE")
-print_eqs(A, B, nodes_vec)
+# print_eqs(A, B, nodes_vec)
 
 # Reduced row echelon form
 i, j = 0, 0
@@ -94,18 +94,37 @@ while i < n and j < m:
         continue
     swap_rows(A, B, i, k)
     for k in range(i + 1, n):
-        mul = int(A[k][j] / pivot)
+        mul = A[k][j] / pivot
         for l in range(j, m):
             A[k][l] -= A[i][l] * mul
         B[k] -= B[i] * mul
     i += 1
     j += 1
 
-print("AFTER")
-print_eqs(A, B, nodes_vec)
+print("TRIANGULAR")
+# print_eqs(A, B, nodes_vec)
 
-# i, j = n-1, m - 1
-# while i > 0 and j > 0
-#     while A[i][j] == 0:
-#         j - 1
-#
+i = n - 1
+while i > -1:
+    j = 0
+    while j < m and A[i][j] == 0:
+        j += 1
+    if j == m:
+        i -= 1
+        continue
+    B[i] /= A[i][j]
+    A[i][j] = 1
+    for k in range(i):
+        B[k] -= B[i] * A[k][j]
+        A[k][j] = 0
+    i -= 1
+
+print("RREF")
+# print_eqs(A, B, nodes_vec)
+
+col = nodes.get("X")
+for i in range(n):
+    if A[i][col] == 1:
+        break
+print(B[i])
+# print(A[x][x])
